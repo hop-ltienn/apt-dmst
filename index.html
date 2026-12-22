@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APT – Demo sản phẩm</title>
+<meta name="claude:search" content="Bản demo tương tác của APT, ứng dụng huấn luyện viên cá nhân trên điện thoại. Người xem bấm qua 8 màn hình: thiết lập mục tiêu, kế hoạch hôm nay, đặt điện thoại, tập plank có khung xương báo đúng sai, kết quả buổi tập, thực đơn món Việt, tiến độ 4 tuần và các gói dịch vụ. Giao diện điện thoại nền tối, màu cam, kèm bảng thuyết minh bên cạnh để trình bày.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#111113;--band:#1a1a1d;--ph:#1b1b1d;--card:#2b2b2e;--line:#3a3a3d;--ink:#f2f2f2;--mut:#a1a1a6;--org:#ff8a3d;--grn:#4cd964;--red:#ff453a;--yel:#ffcc00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--org);outline-offset:2px}
+.mut{color:var(--mut)}.org{color:var(--org)}.grn{color:var(--grn)}.red{color:var(--red)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;align-items:center;gap:16px;padding:12px clamp(16px,3vw,32px);background:var(--band);border-bottom:1px solid #26262a;flex-wrap:wrap}
+.logo{font-weight:800;font-size:22px;letter-spacing:.5px}.logo b{color:var(--org)}
+header .sub{color:var(--mut);font-size:14px}
+#tabs{display:flex;gap:6px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none}
+#tabs button{flex:none;min-height:40px;padding:6px 12px;border-radius:20px;font-size:14px;color:var(--mut);background:#232327}
+#tabs button.on{background:var(--org);color:#1b1b1d;font-weight:700}
+</style>
+<header>
+  <div class="logo">A.P.T <b>·</b> <span style="font-weight:600;font-size:16px">Huấn luyện viên cá nhân trên điện thoại</span></div>
+  <div id="tabs" role="tablist" aria-label="Các màn hình demo"></div>
+</header>
+
+<style>
+main{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;max-width:1240px;margin:0 auto;padding:clamp(16px,3vh,32px) clamp(16px,3vw,32px)}
+main.land{grid-template-columns:minmax(0,1fr)}
+#phone{--h:min(760px,calc(100vh - 120px));height:max(var(--h),600px);aspect-ratio:9/18.6;background:#000;border-radius:44px;padding:12px;box-shadow:0 0 0 2px #2e2e33,0 30px 80px -20px rgba(255,138,61,.25);transition:aspect-ratio .5s,height .5s;justify-self:center;position:relative}
+main.land #phone{height:auto;width:min(860px,100%);aspect-ratio:18.6/9;--h:auto}
+#scr{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:var(--ph);display:flex;flex-direction:column}
+.status{display:flex;justify-content:space-between;padding:10px 22px 4px;font-size:12px;font-weight:600;flex:none}
+main.land .status{display:none}
+.view{flex:1;overflow-y:auto;overflow-x:hidden;padding:4px 16px 16px;scrollbar-width:none}
+.view::-webkit-scrollbar{display:none}
+.nav{flex:none;height:66px;background:#232325;display:flex;justify-content:space-around;align-items:center;font-size:10.5px;color:#c8c8cc}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:52px;min-height:44px;justify-content:center}
+.nav button.on{color:var(--org)}
+.nav svg{width:22px;height:22px}
+.nav .cam{width:56px;height:56px;border-radius:50%;background:var(--org);border:4px solid #fff;margin-top:-30px;color:#fff}
+.nav .cam svg{width:26px;height:26px}
+.card{background:var(--card);border-radius:16px;padding:14px;margin:10px 0}
+.h1{font-size:22px;font-weight:800;line-height:1.2;margin:8px 0 4px}
+.tag{font-size:11px;font-weight:700;color:var(--org);letter-spacing:.3px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.btn{display:block;width:100%;background:var(--org);color:#1b1b1d;font-weight:800;font-size:16px;border-radius:14px;padding:14px;margin-top:12px;text-align:center}
+.btn.ghost{background:#2b2b2e;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips button{padding:8px 14px;border-radius:12px;background:#232327;border:1px solid var(--line);font-size:14px;min-height:40px}
+.chips button.on{background:rgba(255,138,61,.15);border-color:var(--org);color:var(--org);font-weight:700}
+.q{font-size:14px;font-weight:600;margin-top:14px}
+.num{display:flex;align-items:center;gap:8px;background:#232327;border:1px solid var(--line);border-radius:12px;padding:6px 10px;margin-top:8px;flex:1}
+.num input{width:100%;background:none;border:0;color:var(--ink);font:600 16px "Be Vietnam Pro",sans-serif}
+.bar{height:8px;border-radius:4px;background:#3a3a3d;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;border-radius:4px}
+.ex{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.ex:first-child{border-top:0}
+.ico{width:40px;height:40px;border-radius:12px;background:#38302a;display:grid;place-items:center;color:var(--org);flex:none}
+.ico svg{width:22px;height:22px}
+.badge{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:8px;background:rgba(76,217,100,.15);color:var(--grn);white-space:nowrap}
+.meal{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.meal:first-of-type{border-top:0}
+.meal button{font-size:12px;color:var(--org);padding:6px 8px;border-radius:8px;background:#38302a;min-height:34px}
+.toast{position:absolute;left:16px;right:16px;bottom:80px;background:#f2f2f2;color:#1b1b1d;border-radius:12px;padding:10px 14px;font-size:13.5px;font-weight:600;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:5}
+.toast.show{opacity:1;transform:none}
+</style>
+
+<style>
+/* Workout (landscape) */
+.wk{position:absolute;inset:0;display:flex;flex-direction:column;background:#000}
+.wk .vid{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#0b0b0c}
+.wk video{width:100%;height:100%;object-fit:contain}
+.wk .frame{position:absolute;inset:8px;border:3px solid var(--grn);border-radius:22px;pointer-events:none;transition:border-color .2s}
+.wk .frame.bad{border-color:var(--red)}
+.wk .top{position:absolute;top:14px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.pill{background:rgba(0,0,0,.6);border-radius:12px;padding:6px 12px;font-size:13px;font-weight:600;backdrop-filter:blur(4px)}
+.timer{font-size:clamp(20px,3vw,30px);font-weight:800;font-variant-numeric:tabular-nums}
+.coach{flex:none;display:flex;align-items:center;gap:14px;padding:10px 18px;background:#141416;border-top:1px solid #26262a}
+.coach .say{flex:1;border-inline-start:4px solid var(--grn);padding-inline-start:12px;transition:border-color .2s}
+.coach .say.bad{border-color:var(--red)}
+.coach .say small{display:block;font-size:11px;font-weight:700;color:var(--mut)}
+.coach .say b{font-size:clamp(15px,2vw,20px)}
+.coach .ctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.coach .ctl button{min-height:40px;padding:6px 12px;border-radius:10px;background:#2b2b2e;font-size:13px;font-weight:600}
+.coach .ctl button.on{background:rgba(255,138,61,.18);color:var(--org)}
+.coach .ctl button.go{background:var(--org);color:#1b1b1d}
+.done{position:absolute;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;flex-direction:column;gap:6px;text-align:center}
+.done.show{display:flex}
+.cd{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:96px;font-weight:800;color:var(--org);background:rgba(0,0,0,.55)}
+.cd.show{display:flex}
+@media(max-width:640px){.coach{flex-wrap:wrap}.coach .ctl{width:100%;justify-content:flex-start}
+ main.land #phone{aspect-ratio:auto;border-radius:28px;padding:8px}main.land #scr{height:auto;border-radius:22px}
+ .wk{position:relative}.wk .vid{flex:none;aspect-ratio:960/330}.wk .top{top:8px;left:10px;right:10px}.wk .top+.top{display:none}.pill{font-size:11px;padding:4px 8px}}
+</style>
+
+<style>
+#side .stepno{color:var(--org);font-weight:700;font-size:15px}
+#side h1{font-size:clamp(30px,4vw,48px);line-height:1.08;margin:6px 0 14px;font-weight:800}
+#side p{font-size:17px;max-width:60ch;margin:0 0 14px;color:#d6d6da}
+.stat{display:flex;gap:14px;align-items:baseline;background:var(--band);border-radius:16px;padding:16px 18px;margin:18px 0;max-width:560px}
+.stat .big{font-size:clamp(30px,4vw,42px);font-weight:800;color:var(--org);line-height:1;flex:none}
+.stat span:last-child{font-size:15px;color:#cfcfd4}
+.pts{margin:0;padding:0;list-style:none;max-width:60ch}
+.pts li{padding:8px 0 8px 26px;position:relative;font-size:16px;color:#d6d6da}
+.pts li::before{content:"";position:absolute;left:4px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--org)}
+.navb{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap;align-items:center}
+.navb button{min-height:48px;padding:10px 22px;border-radius:14px;background:#232327;font-weight:700}
+.navb button.nx{background:var(--org);color:#1b1b1d}
+.navb .hint{font-size:13px;color:var(--mut)}
+main.land #side{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 40px;align-items:start}
+main.land #side h1{font-size:clamp(26px,3vw,36px)}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}main.land #side{display:block}#phone{--h:min(700px,calc(100vh - 140px))}}
+</style>
+<main id="main">
+  <div id="phone"><div id="scr"></div></div>
+  <section id="side" aria-live="polite"></section>
+</main>
+
+<script>
+{
+const I={
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+ cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>',
+ food:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/></svg>',
+ chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16"/><path d="M7 15l4-4 3 3 5-6"/></svg>',
+ star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
+ run:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="4.5" r="2"/><path d="M8 21l3-6 3 2v5M6 12l3-3 4 1 3 3 3 1M11 15l1-5"/></svg>',
+ body:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h4l3-2h8l3 1M7 15l-2 3M18 13l2 4"/><circle cx="20" cy="11" r="1.6"/></svg>'
+};
+const S={step:0,goal:'Giảm mỡ',mins:30,place:'Ở nhà',sex:'Nam',h:170,w:72,age:22,errs:0,voice:false,yearly:false,swap:[0,0,0,0]};
+const MEALS=[
+ ['Bữa sáng',[['Bánh mì trứng ốp, sữa đậu nành',450],['Phở bò tái, bát nhỏ',420],['Xôi gà ít mỡ',480],['Yến mạch, sữa tươi không đường, chuối',400]]],
+ ['Bữa trưa',[['Cơm, ức gà luộc, rau muống',600],['Cơm gạo lứt, cá kho, canh bí',620],['Cơm, đậu phụ sốt cà chua, rau cải',560],['Bún chả, ít nước chấm ngọt',650]]],
+ ['Bữa phụ sau tập',[['Sữa chua không đường, 1 quả chuối',200],['Sữa tươi không đường, 1 quả táo',190],['Khoai lang luộc',180]]],
+ ['Bữa tối',[['Bún cá, thêm nhiều rau',500],['Canh chua cá, nửa bát cơm',480],['Gỏi cuốn tôm thịt (4 cuốn)',420],['Miến gà',450]]]];
+const STEPS=[
+ {t:'Thiết lập',h:'Bốn câu hỏi, có ngay kế hoạch riêng',p:'Người dùng chọn mục tiêu, thời gian rảnh mỗi ngày, nơi tập và nhập chiều cao, cân nặng. APT dựa vào đó để chọn bài tập và tính nhu cầu ăn uống.',st:['63,4%','người được khảo sát muốn giáo án riêng cho mình'],li:['Thử đổi mục tiêu hoặc thời gian rồi bấm “Tạo kế hoạch”: danh sách bài và lượng calo đổi theo.']},
+ {t:'Kế hoạch',h:'Giáo án vừa với thời gian rảnh',p:'Mỗi ngày có một buổi tập ngắn. Những bài có nhãn “Chấm tư thế” sẽ được APT nhìn qua camera và nhắc khi tập sai.',st:['65,9%','nói không có thời gian là trở ngại lớn nhất'],li:['Buổi 15, 30 hoặc 45 phút, tập ở nhà không cần dụng cụ.','Bấm vào bài Plank để bắt đầu.']},
+ {t:'Đặt máy',h:'Đặt điện thoại đúng chỗ trước khi tập',p:'APT hướng dẫn đặt máy cách khoảng 2–3 m, ngang hông, đủ sáng, và kiểm tra để thấy toàn bộ cơ thể trong khung hình.',st:['42,3%','sẽ yên tâm hơn nếu video chỉ xử lý ngay trên điện thoại'],li:['Video không gửi lên máy chủ, chỉ lưu lại các con số kết quả.']},
+ {t:'Sửa tư thế',h:'Thấy ngay chỗ sai, sửa ngay khi đang tập',p:'Khung xương hiện trên người tập: đúng thì xanh, sai thì phần bị sai chuyển đỏ, kèm một câu nhắc ngắn bằng tiếng Việt.',st:['53,7%','không chắc mình đang tập đúng; 48,8% từng bị đau khi tập'],li:['Ở đây hông bị hạ thấp: phần chân, hông chuyển đỏ và APT nhắc “Nâng hông lên một chút”.','Bật “Giọng nói” để nghe nhắc bằng tiếng Việt (tính năng gói Premium).','Video minh họa tính năng, dựng từ bản thử nghiệm.']},
+ {t:'Kết quả',h:'Biết mình tập tốt đến đâu sau mỗi buổi',p:'Sau buổi tập có điểm chính xác, calo đã đốt, các lỗi đã mắc và gợi ý sửa cho lần sau. Điểm kinh nghiệm giúp người dùng muốn quay lại.',st:['72,4%','từng bỏ tập giữa chừng'],li:['Lỗi được đếm tự động, không cần ghi chép.']},
+ {t:'Thực đơn',h:'Thực đơn món Việt theo mục tiêu',p:'Nhu cầu calo được tính từ chiều cao, cân nặng và mục tiêu ở bước đầu. Gợi ý là các món quen thuộc, dễ mua; không hợp thì đổi món bằng một chạm.',st:null,li:['Thử bấm “Đổi món” ở từng bữa.','Gợi ý tham khảo, không thay thế tư vấn của chuyên gia dinh dưỡng.']},
+ {t:'Tiến độ',h:'Điểm tư thế tăng, lỗi hay gặp giảm dần',p:'Sau 4 tuần, người dùng thấy điểm tư thế đi lên và số lần mắc lỗi quen thuộc giảm xuống. Tóm tắt tuần gợi ý tăng độ khó cho tuần sau.',st:null,li:['Đây là phần giữ chân người dùng: thấy mình tiến bộ thì tập tiếp.']},
+ {t:'Gói dịch vụ',h:'Miễn phí để thử, Premium giá vừa túi tiền',p:'Gói Miễn phí có bài cơ bản và phân tích sau buổi tập. Premium mở toàn bộ thư viện bài, nhắc lỗi bằng giọng nói khi đang tập, giáo án và thực đơn theo từng người.',st:['65,9%','đang chi dưới 500.000 đ/tháng cho tập luyện, cao hơn giá Premium'],li:['Premium 129.000 đ/tháng hoặc 899.000 đ/năm; sinh viên 599.000 đ/năm.','Dùng thử Premium 7 ngày.']}
+];
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('vi-VN');
+let timerId=null,left=30,lastBad=null,toastT=null;
+
+function kcal(){const b=10*S.w+6.25*S.h-5*S.age+(S.sex==='Nam'?5:-161);let t=b*1.45+(S.goal==='Giảm mỡ'?-400:S.goal==='Tăng cơ'?250:0);return Math.round(t/50)*50}
+function plan(){
+ const home=[['Squat',3,'12 lần',1],['Plank cẳng tay',3,'30 giây',1],['Hít đất (gối chạm sàn)',3,'10 lần',1],['Lunge',3,'10 lần/chân',0],['Glute bridge',3,'15 lần',0]];
+ const gym=[['Squat với tạ',4,'10 lần',1],['Plank cẳng tay',3,'30 giây',1],['Hít xà đơn',3,'6 lần',1],['Đẩy tạ đơn',3,'10 lần',0],['Chèo tạ đơn',3,'12 lần',0]];
+ const n=S.mins===15?3:S.mins===30?4:5;let l=(S.place==='Ở nhà'?home:gym).slice(0,n);
+ const p=l.findIndex(e=>e[0]==='Plank cẳng tay');const pl=l.splice(p,1)[0];l.unshift(pl);return l}
+
+function chips(key,opts){return '<div class="chips">'+opts.map(o=>`<button data-k="${key}" data-v="${o}" class="${String(S[key])===String(o)?'on':''}">${o}${key==='mins'?' phút':''}</button>`).join('')+'</div>'}
+function nav(on){const it=[['home','Trang chủ',1],['food','Thực đơn',5],['cam','',2],['chart','Tiến độ',6],['star','Gói',7]];
+ return '<div class="nav">'+it.map(([i,l,s])=>i==='cam'?`<button class="cam" data-go="2" aria-label="Bắt đầu tập">${I.cam}</button>`:`<button data-go="${s}" class="${on===s?'on':''}">${I[i]}${l}</button>`).join('')+'</div>'}
+const status='<div class="status"><span>20:15</span><span>APT</span><span>76%</span></div>';
+
+const V=[
+()=>`${status}<div class="view">
+ <div class="tag" style="margin-top:6px">CHÀO MỪNG ĐẾN VỚI A.P.T</div>
+ <div class="h1">Cho APT biết một chút về bạn</div>
+ <div class="q">Mục tiêu của bạn</div>${chips('goal',['Giảm mỡ','Tăng cơ','Khỏe hơn'])}
+ <div class="q">Mỗi ngày bạn rảnh bao lâu?</div>${chips('mins',[15,30,45])}
+ <div class="q">Bạn tập ở đâu?</div>${chips('place',['Ở nhà','Phòng gym'])}
+ <div class="q">Giới tính, chiều cao, cân nặng</div>${chips('sex',['Nam','Nữ'])}
+ <div style="display:flex;gap:8px"><label class="num"><input id="ih" type="number" inputmode="numeric" min="130" max="210" value="${S.h}" aria-label="Chiều cao"><span class="mut">cm</span></label>
+ <label class="num"><input id="iw" type="number" inputmode="numeric" min="35" max="160" value="${S.w}" aria-label="Cân nặng"><span class="mut">kg</span></label></div>
+ <button class="btn" data-go="1">Tạo kế hoạch</button></div>`,
+()=>{const l=plan(),k=kcal();return `${status}<div class="view">
+ <div class="row" style="margin-top:6px"><div><div class="mut" style="font-size:13px">Xin chào,</div><div class="h1" style="margin:0">Minh 👋</div></div><div class="badge" style="background:#38302a;color:var(--org)">🔥 Chuỗi 5 ngày</div></div>
+ <div class="card"><div class="tag">MỤC TIÊU: ${S.goal.toUpperCase()}</div>
+  <div class="row" style="margin-top:6px"><div><div style="font-size:26px;font-weight:800">${fmt(k)} <span class="mut" style="font-size:13px;font-weight:600">kcal ăn vào/ngày</span></div><div class="mut" style="font-size:13px">Buổi tập hôm nay: ${S.mins} phút · ${S.place.toLowerCase()}</div></div></div></div>
+ <div class="card"><div class="row"><b>Kế hoạch hôm nay</b><span class="mut" style="font-size:13px">${l.length} bài</span></div>
+ ${l.map((e,i)=>`<div class="ex" ${i===0?'role="button" tabindex="0" data-go="2" style="cursor:pointer"':''}><div class="ico">${i===0?I.body:I.run}</div><div style="flex:1"><div style="font-weight:600">${e[0]}</div><div class="mut" style="font-size:13px">${e[1]} hiệp × ${e[2]}</div></div>${e[3]?'<span class="badge">Chấm tư thế</span>':''}</div>`).join('')}
+ </div><button class="btn" data-go="2">Bắt đầu: Plank cẳng tay</button></div>${nav(1)}`},
+()=>`${status}<div class="view">
+ <div class="tag" style="margin-top:6px">CHUẨN BỊ</div><div class="h1">Đặt điện thoại</div>
+ <div class="card" style="padding:10px"><svg viewBox="0 0 330 200" width="100%" aria-label="Hình minh họa: điện thoại đặt cách người tập 2 đến 3 mét, ngang hông">
+  <rect x="0" y="170" width="330" height="4" fill="#3a3a3d"/>
+  <rect x="22" y="112" width="20" height="38" rx="4" fill="none" stroke="#ff8a3d" stroke-width="3"/><path d="M32 150v20M22 170h20" stroke="#a1a1a6" stroke-width="3"/>
+  <path d="M42 126 L150 120" stroke="#ff8a3d" stroke-dasharray="4 5" stroke-width="2"/>
+  <g stroke="#4cd964" stroke-width="5" stroke-linecap="round" fill="none"><path d="M160 158 L215 140 L270 128"/><path d="M270 128 L280 150 L300 162"/><path d="M160 158 L150 166"/></g>
+  <circle cx="285" cy="118" r="11" fill="#4cd964"/>
+  <text x="70" y="196" fill="#a1a1a6" font-size="13" font-family="Be Vietnam Pro, system-ui, sans-serif">◄── khoảng 2–3 m ──►</text></svg></div>
+ <div class="card" id="chk"></div>
+ <div class="card" style="font-size:13.5px"><span class="org" style="font-weight:700">Bài tập: </span>Plank cẳng tay · 3 hiệp × 30 giây<div class="mut" style="margin-top:4px">Video chỉ xử lý trên điện thoại, không tải lên máy chủ.</div></div>
+ <button class="btn" id="startBtn" data-go="3" disabled style="opacity:.5">Đang kiểm tra khung hình…</button></div>${nav(2)}`,
+()=>`<div class="wk"><div class="vid"><video id="vd" src="plank.mp4" muted playsinline loop preload="auto"></video><div class="frame" id="fr"></div>
+ <div class="top"><span class="pill">Plank cẳng tay · Hiệp 1/3</span><span class="pill timer" id="tm">00:30</span></div>
+ <div class="top" style="top:auto;bottom:14px"><span class="pill" id="ec">Lỗi đã nhắc: 0</span><span class="pill">Xử lý trên máy · không tải video lên</span></div>
+ <div class="cd" id="cd">3</div>
+ <div class="done" id="dn"><div class="tag" style="font-size:13px">XONG HIỆP 1</div><div style="font-size:26px;font-weight:800">Làm tốt lắm!</div><button class="btn" style="width:auto;padding:12px 28px" data-go="4">Xem kết quả</button></div></div>
+ <div class="coach"><div class="say" id="say"><small>HUẤN LUYỆN VIÊN</small><b id="msg">Chuẩn bị…</b></div>
+ <div class="ctl"><button id="pp">Tạm dừng</button><button id="vc" class="${S.voice?'on':''}" aria-pressed="${S.voice}">Giọng nói: ${S.voice?'bật':'tắt'}</button><button class="go" data-go="4">Kết thúc</button></div></div></div>`,
+()=>`${status}<div class="view">
+ <div class="tag" style="margin-top:6px">KẾT QUẢ BUỔI TẬP</div><div class="h1">Plank cẳng tay</div>
+ <div class="card" style="text-align:center"><div class="mut" style="font-size:13px">Độ chính xác</div><div style="font-size:54px;font-weight:800;color:var(--grn);line-height:1.1">84%</div>
+ <div class="row" style="margin-top:10px;text-align:center"><div style="flex:1"><div style="font-weight:800;font-size:20px">126</div><div class="mut" style="font-size:12px">kcal</div></div><div style="flex:1"><div style="font-weight:800;font-size:20px">4:26</div><div class="mut" style="font-size:12px">thời gian</div></div><div style="flex:1"><div style="font-weight:800;font-size:20px">3/3</div><div class="mut" style="font-size:12px">hiệp</div></div></div>
+ <div style="margin-top:12px;font-size:13px" class="row"><span>Lv 1</span><div class="bar" style="flex:1;margin:0"><i style="width:72%;background:var(--org)"></i></div><span>Lv 2</span></div><div class="mut" style="font-size:12px;margin-top:4px">+150 điểm kinh nghiệm</div></div>
+ <div class="card"><b>Lỗi đã mắc</b>
+  <div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><span><span class="red">●</span> Hông hạ thấp</span><span>${Math.max(S.errs,1)} lần</span></div>
+  <div class="row" style="padding:8px 0"><span><span style="color:var(--yel)">●</span> Đầu cúi quá thấp (nhẹ)</span><span>2 lần</span></div></div>
+ <div class="card" style="font-size:14px"><span class="org" style="font-weight:700">Lần sau: </span>Siết bụng và mông trước khi vào tư thế, giữ vai – hông – gót chân trên một đường thẳng.</div>
+ <button class="btn" data-go="5">Xem thực đơn hôm nay</button></div>${nav(2)}`,
+()=>{const k=kcal();const ch=MEALS.map((m,i)=>m[1][S.swap[i]%m[1].length]);const sum=ch.reduce((a,c)=>a+c[1],0);
+ const P=Math.round(k*(S.goal==='Tăng cơ'?.25:.22)/4),C=Math.round(k*.5/4),F=Math.round(k*.27/9),r=sum/k;
+ return `${status}<div class="view">
+ <div class="tag" style="margin-top:6px">MỤC TIÊU: ${S.goal.toUpperCase()}</div>
+ <div style="font-size:28px;font-weight:800">${fmt(k)} <span class="mut" style="font-size:14px;font-weight:600">kcal/ngày</span></div>
+ <div class="card">${[['Chất đạm',P,'var(--org)'],['Tinh bột',C,'var(--grn)'],['Chất béo',F,'#5ac8fa']].map(([n,g,c])=>`<div class="row" style="margin-top:4px"><span>${n}</span><span class="mut">${fmt(g*Math.min(r,1)*.95)} / ${g} g</span></div><div class="bar"><i style="width:${Math.min(r,1)*95}%;background:${c}"></i></div>`).join('')}</div>
+ <div class="card"><div class="row"><b>Thực đơn món Việt</b><span class="mut" style="font-size:13px">~${fmt(sum)} kcal</span></div>
+ ${MEALS.map((m,i)=>`<div class="meal"><div style="flex:1"><div class="tag">${m[0].toUpperCase()}</div><div style="font-size:14.5px">${ch[i][0]}</div><div class="mut" style="font-size:12px">~${ch[i][1]} kcal</div></div><button data-swap="${i}">Đổi món</button></div>`).join('')}</div>
+ <div class="mut" style="font-size:11.5px">Gợi ý tham khảo, không thay thế tư vấn của chuyên gia dinh dưỡng.</div></div>${nav(5)}`},
+()=>`${status}<div class="view">
+ <div class="tag" style="margin-top:6px">4 TUẦN QUA</div><div class="h1">Tiến độ của bạn</div>
+ <div class="card"><div class="row"><b>Điểm tư thế trung bình</b><span class="grn" style="font-weight:700">+13</span></div>
+ <svg viewBox="0 0 326 150" width="100%" style="margin-top:6px" aria-label="Biểu đồ điểm tư thế: tuần 1 là 72, tuần 2 là 76, tuần 3 là 83, tuần 4 là 85">
+  <g stroke="#3a3a3d"><line x1="30" y1="20" x2="320" y2="20"/><line x1="30" y1="60" x2="320" y2="60"/><line x1="30" y1="100" x2="320" y2="100"/><line x1="30" y1="130" x2="320" y2="130"/></g>
+  <g fill="#a1a1a6" font-size="11" font-family="Be Vietnam Pro, system-ui, sans-serif"><text x="4" y="24">90</text><text x="4" y="64">80</text><text x="4" y="104">70</text><text x="4" y="134">60</text><text x="46" y="146">Tuần 1</text><text x="118" y="146">Tuần 2</text><text x="190" y="146">Tuần 3</text><text x="262" y="146">Tuần 4</text></g>
+  <polyline class="ln" points="65,92 137,76 209,48 281,40" fill="none" stroke="#ff8a3d" stroke-width="3"/>
+  <g fill="#ff8a3d"><circle cx="65" cy="92" r="5"/><circle cx="137" cy="76" r="5"/><circle cx="209" cy="48" r="5"/><circle cx="281" cy="40" r="5"/></g>
+  <g fill="#f2f2f2" font-size="12" font-weight="700" font-family="Be Vietnam Pro, system-ui, sans-serif"><text x="56" y="84">72</text><text x="128" y="68">76</text><text x="200" y="40">83</text><text x="272" y="32">85</text></g></svg></div>
+ <div style="display:flex;gap:8px"><div class="card" style="flex:1;text-align:center"><div class="mut" style="font-size:12px">Buổi đã tập</div><div style="font-size:24px;font-weight:800">16</div></div><div class="card" style="flex:1;text-align:center"><div class="mut" style="font-size:12px">Tổng thời gian</div><div style="font-size:24px;font-weight:800">2h40</div></div></div>
+ <div class="card"><b>Lỗi hay gặp</b>
+  <div class="row" style="padding:8px 0;font-size:14px"><span>Hông võng khi plank</span><span><span class="red">5</span> → <span class="grn">1</span> lần/buổi</span></div>
+  <div class="row" style="padding:8px 0;font-size:14px;border-top:1px solid var(--line)"><span>Gối đổ vào trong khi squat</span><span><span class="red">4</span> → <span class="grn">2</span> lần/buổi</span></div></div>
+ <div class="card" style="font-size:14px"><span class="org" style="font-weight:700">Tóm tắt tuần: </span>Bạn đã giữ lưng thẳng tốt hơn. Tuần sau tăng plank lên 40 giây/hiệp và thêm 1 bài lunge.</div></div>${nav(6)}`,
+()=>`${status}<div class="view">
+ <div class="tag" style="margin-top:6px">GÓI DỊCH VỤ</div><div class="h1">Chọn gói phù hợp</div>
+ <div class="chips" style="margin-bottom:4px"><button data-y="0" class="${S.yearly?'':'on'}">Theo tháng</button><button data-y="1" class="${S.yearly?'on':''}">Theo năm</button></div>
+ <div class="card" style="border:2px solid var(--org)"><div class="row"><b style="font-size:18px">Premium</b><span class="badge" style="background:#38302a;color:var(--org)">Phổ biến</span></div>
+  <div style="font-size:28px;font-weight:800;margin-top:4px">${S.yearly?'899.000 đ':'129.000 đ'}<span class="mut" style="font-size:14px;font-weight:600"> /${S.yearly?'năm':'tháng'}</span></div>
+  ${S.yearly?'<div class="grn" style="font-size:13px;font-weight:600">≈ 75.000 đ/tháng, tiết kiệm hơn 40%</div>':''}
+  <ul style="margin:8px 0 0;padding-left:18px;font-size:14px"><li>Nhắc lỗi bằng giọng nói tiếng Việt khi đang tập</li><li>Toàn bộ thư viện bài, thêm bài mới hằng tháng</li><li>Giáo án, thực đơn theo mục tiêu và thể trạng</li><li>Biểu đồ tiến độ chi tiết, tóm tắt tuần</li></ul>
+  <button class="btn" data-toast="Bản demo: chưa thu tiền. Dùng thử Premium 7 ngày.">Dùng thử 7 ngày</button></div>
+ <div class="card"><div class="row"><b>Sinh viên</b><span style="font-weight:800">599.000 đ<span class="mut" style="font-size:13px;font-weight:600">/năm</span></span></div><div class="mut" style="font-size:13px;margin-top:4px">Đầy đủ như Premium, xác minh bằng email trường hoặc thẻ sinh viên.</div></div>
+ <div class="card"><div class="row"><b>Miễn phí</b><span style="font-weight:800">0 đ</span></div><div class="mut" style="font-size:13px;margin-top:4px">5–6 bài cơ bản, phân tích sau buổi tập, giáo án và tóm tắt cơ bản.</div></div></div>${nav(7)}<div class="toast" id="toast"></div>`
+];
+
+function side(){const s=STEPS[S.step];
+ $('side').innerHTML=`<div><div class="stepno">Bước ${S.step+1}/${STEPS.length} · ${s.t}</div><h1>${s.h}</h1><p>${s.p}</p></div>
+ <div>${s.st?`<div class="stat"><span class="big">${s.st[0]}</span><span>${s.st[1]} <span class="mut">(khảo sát 123 người)</span></span></div>`:''}
+ <ul class="pts">${s.li.map(x=>`<li>${x}</li>`).join('')}</ul>
+ <div class="navb"><button id="pv" ${S.step?'':'disabled style="opacity:.4"'}>← Trước</button><button id="nx" class="nx">${S.step<STEPS.length-1?'Tiếp →':'Về đầu'}</button><span class="hint">Phím ← → để chuyển</span></div></div>`;
+ $('pv').onclick=()=>go(S.step-1);$('nx').onclick=()=>go(S.step<STEPS.length-1?S.step+1:0)}
+
+function tabs(){$('tabs').innerHTML=STEPS.map((s,i)=>`<button role="tab" aria-selected="${i===S.step}" class="${i===S.step?'on':''}" data-go="${i}">${i+1}. ${s.t}</button>`).join('');
+ $('tabs').querySelector('.on')?.scrollIntoView({block:'nearest',inline:'nearest'})}
+
+function stop(){clearInterval(timerId);timerId=null;try{speechSynthesis.cancel()}catch(e){}}
+function render(){stop();$('main').classList.toggle('land',S.step===3);$('scr').innerHTML=V[S.step]();side();tabs();
+ if(S.step===2)checks();if(S.step===3)workout();save()}
+function go(i){if(i<0||i>=STEPS.length)return;readInputs();S.step=i;render()}
+function readInputs(){const h=$('ih'),w=$('iw');if(h){const v=+h.value;if(v>=130&&v<=210)S.h=v}if(w){const v=+w.value;if(v>=35&&v<=160)S.w=v}}
+
+function checks(){const it=[['Thấy toàn bộ cơ thể trong khung'],['Ánh sáng đủ'],['Điện thoại đứng yên'],['Điện thoại ngang hông']];let n=0;
+ const draw=()=>{const c=$('chk');if(!c)return;c.innerHTML=it.map((t,i)=>`<div class="row" style="justify-content:flex-start;gap:10px;padding:5px 0;font-size:14.5px"><span style="width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#1b1b1d;background:${i<n?'var(--grn)':'#3a3a3d'}">${i<n?'✓':''}</span>${t}</div>`).join('');
+  const b=$('startBtn');if(n>=it.length&&b){b.disabled=false;b.style.opacity=1;b.textContent='Sẵn sàng · Bắt đầu tập'}};
+ draw();timerId=setInterval(()=>{n++;draw();if(n>=it.length){clearInterval(timerId);timerId=null}},550)}
+
+function speak(t){if(!S.voice)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='vi-VN';const v=speechSynthesis.getVoices().find(v=>/^vi/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function workout(){const vd=$('vd'),cd=$('cd');left=30;lastBad=null;S.errs=0;let paused=false,c=3;
+ cd.classList.add('show');cd.textContent=c;
+ const tick=()=>{c--;if(c>0){cd.textContent=c;return}clearInterval(timerId);cd.classList.remove('show');vd.currentTime=0;vd.play().catch(()=>{});start()};
+ timerId=setInterval(tick,700);
+ const start=()=>{let last=performance.now();timerId=setInterval(()=>{const now=performance.now();if(!paused){left-=(now-last)/1000}last=now;
+   if(left<=0){left=0;clearInterval(timerId);timerId=null;vd.pause();$('dn').classList.add('show');speak('Xong hiệp một. Làm tốt lắm!')}
+   $('tm').textContent='00:'+String(Math.ceil(left)).padStart(2,'0');coach(vd.currentTime)},120)};
+ vd.addEventListener('timeupdate',()=>coach(vd.currentTime));
+ $('pp').onclick=()=>{paused=!paused;paused?vd.pause():vd.play().catch(()=>{});$('pp').textContent=paused?'Tiếp tục':'Tạm dừng'};
+ $('vc').onclick=()=>{S.voice=!S.voice;$('vc').classList.toggle('on',S.voice);$('vc').setAttribute('aria-pressed',S.voice);$('vc').textContent='Giọng nói: '+(S.voice?'bật':'tắt');if(S.voice)speak($('msg').textContent)}}
+function coach(t){const msg=$('msg');if(!msg)return;const bad=t>=2.3&&t<5.25;const txt=t<2.3?'Giữ vững, lưng thẳng.':bad?'Hông hơi thấp, nâng hông lên một chút.':'Tốt, giữ nguyên như vậy.';
+ if(msg.textContent!==txt){msg.textContent=txt;speak(txt)}
+ $('say').classList.toggle('bad',bad);$('fr').classList.toggle('bad',bad);
+ if(bad&&lastBad===false){S.errs++;$('ec').textContent='Lỗi đã nhắc: '+S.errs}lastBad=bad}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button,[data-go]');if(!b)return;
+ if(b.dataset.k){readInputs();const k=b.dataset.k;S[k]=k==='mins'?+b.dataset.v:b.dataset.v;render();return}
+ if(b.dataset.swap){S.swap[+b.dataset.swap]++;render();return}
+ if(b.dataset.y){S.yearly=b.dataset.y==='1';render();return}
+ if(b.dataset.toast){const t=$('toast');t.textContent=b.dataset.toast;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200);return}
+ if(b.dataset.go!==undefined&&!b.disabled)go(+b.dataset.go)});
+document.addEventListener('keydown',e=>{if(e.target.matches('input'))return;
+ if(e.key==='ArrowRight')go(S.step+1);else if(e.key==='ArrowLeft')go(S.step-1);
+ else if((e.key==='Enter'||e.key===' ')&&e.target.matches('.ex[data-go]')){e.preventDefault();go(+e.target.dataset.go)}});
+document.addEventListener('change',e=>{if(e.target.id==='ih'||e.target.id==='iw')readInputs()});
+
+function save(){try{window.claude?.hot?.snapshot(()=>({step:S.step,goal:S.goal,mins:S.mins,place:S.place,sex:S.sex,h:S.h,w:S.w,yearly:S.yearly,swap:S.swap}))}catch(e){}}
+function boot(d){if(d&&typeof d==='object')for(const k of ['step','goal','mins','place','sex','h','w','yearly','swap'])if(d[k]!==undefined)S[k]=d[k];render()}
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
